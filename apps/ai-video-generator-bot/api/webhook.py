@@ -144,7 +144,7 @@ class handler(BaseHTTPRequestHandler):
                 parts = text.split(maxsplit=1)
                 custom_topic = parts[1].strip() if len(parts) > 1 else ""
 
-                topic_desc = f"*\"{custom_topic}\"*" if custom_topic else "*Acak (15+ Kategori Misteri & Sains)*"
+                topic_desc = f"*\"{custom_topic}\"*" if custom_topic else "*Acak (18+ Kategori Misteri, Sains & Pop Culture)*"
                 notify_msg = (
                     "🎬 *Studio Video AI Dimulai!*\n\n"
                     f"📌 Topik: {topic_desc}\n"

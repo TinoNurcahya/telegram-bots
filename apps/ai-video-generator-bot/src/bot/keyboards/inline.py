@@ -19,7 +19,7 @@ def get_topic_selection_keyboard(topics: Optional[List[str]] = None) -> InlineKe
     return get_categories_keyboard()
 
 def get_categories_keyboard() -> InlineKeyboardMarkup:
-    """Displays the 15 investigative/analytical categories with compact callback keys."""
+    """Displays the 18 investigative/analytical categories with compact callback keys."""
     CATEGORY_LABELS = [
         "🧠 Dark Psychology",
         "🕵️ Classified Enigmas",
@@ -35,7 +35,10 @@ def get_categories_keyboard() -> InlineKeyboardMarkup:
         "🤯 Bizarre Facts",
         "🧬 Brain Curiosities",
         "⏳ Time Paradoxes",
-        "🔐 Cryptic Codes"
+        "🔐 Cryptic Codes",
+        "🎌 Anime Lore",
+        "🎮 Gaming Glitches",
+        "🎵 Audio Enigmas"
     ]
 
     buttons = []

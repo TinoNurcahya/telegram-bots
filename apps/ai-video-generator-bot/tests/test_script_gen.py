@@ -1,5 +1,6 @@
 import pytest
-from src.services.script_gen import ScriptGeneratorService, VideoScript, Scene
+from src.services.script_gen import ScriptGeneratorService, VideoScript, Scene, SIESTA_CATEGORIES
+from src.bot.keyboards.inline import get_categories_keyboard
 
 @pytest.mark.asyncio
 async def test_fallback_script():
@@ -28,6 +29,23 @@ def test_five_daily_slots_use_distinct_categories():
             for slot in range(6)
         ]
         assert len(set(categories_for_day)) == 6
+
+def test_new_pop_culture_categories_exist():
+    assert len(SIESTA_CATEGORIES) == 18
+    new_cats = [
+        "Anime Lore & Mysteries",
+        "Video Game Mysteries & Glitches",
+        "Music & Sound Enigmas"
+    ]
+    for cat in new_cats:
+        assert cat in SIESTA_CATEGORIES
+        assert len(SIESTA_CATEGORIES[cat]["angles"]) >= 5
+        assert len(SIESTA_CATEGORIES[cat]["description"]) > 10
+
+def test_categories_keyboard_length():
+    kb = get_categories_keyboard()
+    # 18 categories arranged in 2 columns = 9 rows of category buttons + 1 navigation row
+    assert len(kb.inline_keyboard) == 10
 
 def test_fallback_longform_script():
     service = ScriptGeneratorService(api_key="")

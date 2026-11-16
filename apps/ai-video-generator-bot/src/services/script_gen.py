@@ -17,7 +17,7 @@ from src.config import settings
 
 logger = logging.getLogger(__name__)
 
-# Comprehensive 15+ analytical/investigative categories for Master Detective Siesta
+# Comprehensive 18+ analytical/investigative categories for Master Detective Siesta
 SIESTA_CATEGORIES = {
     "Dark Psychology & Mind Anomalies": {
         "description": "Subconscious human vulnerabilities, cognitive biases, dark psychology tricks, and optical mind traps.",
@@ -168,6 +168,36 @@ SIESTA_CATEGORIES = {
             "The Dorabella Cipher: A Secret Musical Code That Stumped Historians",
             "The Linear A Script: The Undeciphered Language of Minoan Crete"
         ]
+    },
+    "Anime Lore & Mysteries": {
+        "description": "Unresolved plot enigmas, lost anime productions, philosophical allegories, and real-world historical inspirations behind iconic anime.",
+        "angles": [
+            "The Haunting Allegories and Lost Production of Neon Genesis Evangelion",
+            "Akira's Uncanny Predictions: The 2020 Tokyo Incident and Cyberpunk Reality",
+            "The Psychological Experiment Hidden in Serial Experiments Lain",
+            "The Disappearance of Anime Masterpieces: Unfinished Productions Lost to Time",
+            "The Real-World Historical Crimes That Inspired Classic Anime Masterminds"
+        ]
+    },
+    "Video Game Mysteries & Glitches": {
+        "description": "Legendary gaming urban legends, unexplainable code anomalies, real-world ARG enigmas, and lost digital interactive media.",
+        "angles": [
+            "The Lavender Town Syndrome: Fact Versus Myth in Video Game Audio History",
+            "The Corrupted Blood Incident: How a World of Warcraft Glitch Helped Epidemiologists",
+            "The Mystery of Polybius: The Declassified Urban Legend of Arcade Mind Control",
+            "The Unresolved Cryptic Secrets of P.T. and the Silent Hills Enigma",
+            "Killswitch: The Elusive Game That Erased Itself from Existence"
+        ]
+    },
+    "Music & Sound Enigmas": {
+        "description": "Acoustic anomalies, psychological effects of sound frequencies, mysterious broadcasts, and enigmatic musical compositions.",
+        "angles": [
+            "The Gloomy Sunday Effect: The Psychology and History Behind the 'Suicide Song'",
+            "The 432 Hz Versus 440 Hz Tuning Conspiracy: Acoustic Frequency Wars",
+            "The Tartini Devil's Trill Sonata: The Dream That Baffled Music Theorists",
+            "Auditory Illusions: The Shepard Tone and the Infinite Psychological Descent",
+            "The Numbers Stations: Cold War Spies Transmitting Cryptic Melodies Over Shortwave"
+        ]
     }
 }
 
@@ -190,6 +220,9 @@ INVESTIGATIVE_LENSES = [
     "Cryptography, undeciphered manuscripts, and mathematical anomalies",
     "Extreme terrestrial environments, subterranean caverns, and polar expeditions",
     "Bioluminescent, parasitic, or extremophile biological adaptations",
+    "Japanese anime history, lost production archives, and philosophical lore allegories",
+    "Video game development urban legends, unexplainable glitches, and lost digital media",
+    "Acoustic physics, psychological effects of sound frequencies, and enigmatic musical recordings",
 ]
 
 class Scene(BaseModel):
@@ -258,7 +291,7 @@ class ScriptGeneratorService:
         day_of_year: Optional[int] = None
     ) -> Dict[str, Any]:
         """
-        Deterministically rotates across the 15 categories so that all 5 daily slots
+        Deterministically rotates across the 18 categories so that all 5 daily slots
         on the same day are guaranteed to use 5 distinct categories, while pairing each
         slot with a unique investigative lens and fallback angle.
         """

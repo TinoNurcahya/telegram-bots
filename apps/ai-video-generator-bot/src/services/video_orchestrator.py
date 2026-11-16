@@ -199,9 +199,11 @@ class VideoOrchestrator:
                 audio_files = list(bgm_dir.glob("*.mp3")) + list(bgm_dir.glob("*.wav"))
                 if audio_files:
                     topic_lower = (topic or script.topic).lower()
-                    if any(k in topic_lower for k in ["mystery", "dark", "secret", "creepy", "pharaoh", "forbidden", "unsolved", "terrifying"]):
+                    cat_lower = (getattr(script, "category", "") or "").lower()
+                    combined_meta = f"{topic_lower} {cat_lower}"
+                    if any(k in combined_meta for k in ["mystery", "dark", "secret", "creepy", "pharaoh", "forbidden", "unsolved", "terrifying", "glitch", "arcade", "urban legend"]):
                         candidates = [f for f in audio_files if "mystery" in f.name.lower() or "dark" in f.name.lower()]
-                    elif any(k in topic_lower for k in ["universe", "space", "galaxy", "future", "brain", "superpower", "discover"]):
+                    elif any(k in combined_meta for k in ["universe", "space", "galaxy", "future", "brain", "superpower", "discover", "anime", "music", "sound", "acoustic", "audio", "frequency"]):
                         candidates = [f for f in audio_files if "cinematic" in f.name.lower()]
                     else:
                         candidates = [f for f in audio_files if "lofi" in f.name.lower()]

@@ -233,7 +233,7 @@ async def cmd_topics(message: Message):
         return
 
     text = (
-        "🔍 **15+ Kategori Investigasi & Misteri:**\n\n"
+        "🔍 **18+ Kategori Investigasi & Misteri:**\n\n"
         "Pilih salah satu kategori di bawah untuk melihat daftar topik siap render, "
         "atau klik tombol acak untuk langsung membuat video:"
     )
@@ -246,7 +246,7 @@ async def cmd_topics(message: Message):
 @router.callback_query(F.data == "btn:topics_menu")
 async def cb_topics_menu(call: CallbackQuery):
     text = (
-        "🔍 **15+ Kategori Investigasi & Misteri:**\n\n"
+        "🔍 **18+ Kategori Investigasi & Misteri:**\n\n"
         "Pilih salah satu kategori di bawah untuk melihat daftar topik siap render:"
     )
     try:
