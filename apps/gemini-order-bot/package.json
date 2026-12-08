@@ -1,0 +1,45 @@
+{
+  "name": "gemini-order-bot",
+  "version": "1.0.0",
+  "description": "Production Telegram Order Bot for Gemini Pro with Dynamic QRIS Payment, Zero-Retention Encrypted Credential Relay, Interactive Admin Workflow, and Emergency Stop — built for Vercel Serverless.",
+  "main": "dist/src/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "build": "tsc",
+    "start": "node dist/src/main.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "webhook:info": "tsx scripts/manage_webhook.ts info",
+    "webhook:set": "tsx scripts/manage_webhook.ts set",
+    "webhook:delete": "tsx scripts/manage_webhook.ts delete",
+    "webhook:commands": "tsx scripts/manage_webhook.ts commands",
+    "webhook:health": "tsx scripts/manage_webhook.ts health",
+    "db:init": "tsx scripts/db_init.ts"
+  },
+  "keywords": [
+    "telegram-bot",
+    "gemini-pro",
+    "qris",
+    "order-bot",
+    "grammy",
+    "typescript",
+    "vercel-serverless",
+    "neon-postgres"
+  ],
+  "author": "Tino Nurcahya",
+  "license": "SEE LICENSE IN ROOT",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "grammy": "^1.35.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.5",
+    "@types/qrcode": "^1.5.5",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.7"
+  }
+}
